@@ -332,6 +332,14 @@ public class Board {
         return b;
     }
 
+    /**
+     * Finds a vehicle on the board using its ID.
+     *
+     * @param id the ID of the vehicle
+     * @return the vehicle with the given ID
+     * @throws IllegalArgumentException if no vehicle with that ID exists
+     */
+
     private Vehicle requireVehicle(char id) {
         Vehicle v = vehicles.get(id);
         if (v == null) {

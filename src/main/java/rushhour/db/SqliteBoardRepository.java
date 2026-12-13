@@ -42,6 +42,13 @@ public class SqliteBoardRepository implements BoardRepository {
         }
     }
 
+    /**
+     * Creates the boards and vehicles tables in the database
+     * if they do not already exist.
+     *
+     * @throws SQLException if a database error occurs
+     */
+
     private void createTables() throws SQLException {
         try (Statement st = connection.createStatement()) {
             st.executeUpdate("CREATE TABLE IF NOT EXISTS boards ("
@@ -94,6 +101,15 @@ public class SqliteBoardRepository implements BoardRepository {
         LOG.info("Board saved to database as '" + name + "'");
     }
 
+    /**
+     * Inserts a board's name and dimensions into the database.
+     *
+     * @param name the name of the board
+     * @param board the board to insert
+     * @return the generated database ID of the board
+     * @throws SQLException if a database error occurs
+     */
+
     private long insertBoard(String name, Board board) throws SQLException {
         String sql = "INSERT INTO boards(name, num_rows, num_cols) VALUES (?, ?, ?)";
         try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -107,6 +123,15 @@ public class SqliteBoardRepository implements BoardRepository {
             }
         }
     }
+
+    /**
+     * Inserts all non-exited vehicles belonging to a board
+     * into the database.
+     *
+     * @param boardId the database ID of the board
+     * @param board the board containing the vehicles
+     * @throws SQLException if inserting the vehicles fails
+     */
 
     private void insertVehicles(long boardId, Board board) throws SQLException {
         String sql = "INSERT INTO vehicles(board_id, vehicle_id, row_idx, col_idx, vlength, "
@@ -133,6 +158,14 @@ public class SqliteBoardRepository implements BoardRepository {
             ps.executeBatch();
         }
     }
+
+    /**
+     * Deletes a board and its associated vehicles using the board name.
+     *
+     * @param name the name of the board to delete
+     * @return true if the board existed and was deleted, otherwise false
+     * @throws SQLException if a database error occurs
+     */
 
     private boolean deleteByName(String name) throws SQLException {
         try (PreparedStatement ps = connection.prepareStatement(

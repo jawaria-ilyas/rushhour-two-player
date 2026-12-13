@@ -164,6 +164,10 @@ public class ConsoleApp {
         return true;
     }
 
+    /**
+     * Displays the available commands for editing and managing a board.
+     */
+
     private void printEditorHelp() {
         out.println("Editor commands:");
         out.println("  show                         print the board");
@@ -263,6 +267,15 @@ public class ConsoleApp {
         }
         return true;
     }
+
+    /**
+     * Checks that a command has the expected number of parts.
+     *
+     * @param parts the parts of the entered command
+     * @param count the required number of parts
+     * @param usage the usage message to display if the count is incorrect
+     * @throws IllegalArgumentException if the number of parts is incorrect
+     */
 
     private static void need(String[] parts, int count, String usage) {
         if (parts.length != count) {

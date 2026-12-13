@@ -107,6 +107,14 @@ public class Game {
         return chosen;
     }
 
+    /**
+     * Applies a move, records it in the game log,
+     * and updates the winner or the next player's turn.
+     *
+     * @param move the move to apply
+     * @param who the name of the player making the move
+     */
+
     private void play(Move move, String who) {
         board.applyMove(move);
         moveCount++;
