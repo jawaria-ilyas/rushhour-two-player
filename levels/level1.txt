@@ -1,0 +1,12 @@
+# Example level file.  Format:
+#   SIZE <rows> <cols>
+#   CAR <id> <position> <length> <H|V> <NEUTRAL|HERO_A|HERO_B> [exit LEFT|RIGHT|UP|DOWN]
+SIZE 6 12
+CAR A a3 2 H HERO_A RIGHT
+CAR B k4 2 H HERO_B LEFT
+CAR C e1 3 V NEUTRAL
+CAR D d4 2 V NEUTRAL
+CAR E h2 3 V NEUTRAL
+CAR F a6 2 H NEUTRAL
+CAR G j3 2 V NEUTRAL
+CAR H l1 2 V NEUTRAL
